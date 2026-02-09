@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill #{{ purchase.id }}</title>
+</head>
+<body>
+<h1>Billing Page</h1>
+
+<p>Customer Email: {{ purchase.customer_email }}</p>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Purchase Price</th>
+            <th>Tax %</th>
+            <th>Tax Amount</th>
+            <th>Total Price (with tax)</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for item in purchase.items.all %}
+        <tr>
+            <td>{{ item.product.product_id }}</td>
+            <td>{{ item.unit_price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.purchase_price }}</td>
+            <td>{{ item.tax_percentage }}</td>
+            <td>{{ item.tax_amount }}</td>
+            <td>{{ item.total_price_with_tax }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<p>Total price without tax: {{ purchase.total_without_tax }}</p>
+<p>Total tax payable: {{ purchase.total_tax }}</p>
+<p>Net price of the purchased items: {{ purchase.net_price }}</p>
+<p>Rounded down net price: {{ purchase.rounded_net_price }}</p>
+<p>Cash paid by customer: {{ purchase.cash_paid }}</p>
+<p>Balance payable to the customer: {{ purchase.balance_to_customer }}</p>
+
+<h3>Balance Denomination</h3>
+<ul>
+    {% for bd in purchase.balance_denominations.all %}
+        <li>{{ bd.value }}: {{ bd.count }}</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'billing_page' %}">Create new bill</a></p>
+<p><a href="{% url 'purchase_list' %}?email={{ purchase.customer_email }}">Previous purchases for this customer</a></p>
+
+</body>
+</html>

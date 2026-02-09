@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Previous Purchases</title>
+</head>
+<body>
+<h1>Previous Purchases</h1>
+
+<form method="get">
+    Filter by email:
+    <input type="email" name="email" value="{{ email }}">
+    <button type="submit">Filter</button>
+</form>
+
+<ul>
+    {% for p in purchases %}
+    <li>
+        <a href="{% url 'purchase_detail' p.id %}">
+            #{{ p.id }} - {{ p.customer_email }} - {{ p.created_at }}
+        </a>
+    </li>
+    {% empty %}
+    <li>No purchases found.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'billing_page' %}">Back to billing</a></p>
+</body>
+</html>

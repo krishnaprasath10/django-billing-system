@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase #{{ purchase.id }}</title>
+</head>
+<body>
+<h1>Purchase #{{ purchase.id }}</h1>
+
+<p>Customer Email: {{ purchase.customer_email }}</p>
+<p>Date: {{ purchase.created_at }}</p>
+
+{% include "billing_app/bill_detail.html" with purchase=purchase only %}
+
+</body>
+</html>

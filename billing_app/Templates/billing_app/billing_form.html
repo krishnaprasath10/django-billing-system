@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Page</title>
+</head>
+<body>
+<h1>Billing Page</h1>
+
+{% if messages %}
+<ul>
+    {% for message in messages %}
+    <li>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    <fieldset>
+        <legend>Customer Email</legend>
+        {{ form.customer_email.label_tag }} {{ form.customer_email }}
+    </fieldset>
+
+    <fieldset>
+        <legend>Bill Section</legend>
+        <div id="product-lines">
+            {% for line in existing_lines %}
+            <div class="product-line">
+                Product ID: <input type="text" name="product_id_{{ forloop.counter0 }}" value="{{ line.product_id }}">
+                Quantity: <input type="number" name="quantity_{{ forloop.counter0 }}" value="{{ line.quantity }}">
+            </div>
+            {% endfor %}
+            {% if existing_lines|length == 0 %}
+            <div class="product-line">
+                Product ID: <input type="text" name="product_id_0">
+                Quantity: <input type="number" name="quantity_0">
+            </div>
+            {% endif %}
+        </div>
+        <button type="button" onclick="addProductLine()">Add New</button>
+    </fieldset>
+
+    <fieldset>
+        <legend>Denominations</legend>
+        <div>
+            500: {{ denom_form.d500 }}
+        </div>
+        <div>
+            50: {{ denom_form.d50 }}
+        </div>
+        <div>
+            20: {{ denom_form.d20 }}
+        </div>
+        <div>
+            10: {{ denom_form.d10 }}
+        </div>
+        <div>
+            5: {{ denom_form.d5 }}
+        </div>
+        <div>
+            2: {{ denom_form.d2 }}
+        </div>
+        <div>
+            1: {{ denom_form.d1 }}
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Cash paid by customer</legend>
+        {{ form.cash_paid.label_tag }} {{ form.cash_paid }}
+    </fieldset>
+
+    <button type="submit">Generate Bill</button>
+</form>
+
+<script>
+let productIndex = {{ existing_lines|length|default:1 }};
+function addProductLine() {
+    const container = document.getElementById("product-lines");
+    const div = document.createElement("div");
+    div.className = "product-line";
+    div.innerHTML = `
+        Product ID: <input type="text" name="product_id_${productIndex}">
+        Quantity: <input type="number" name="quantity_${productIndex}">
+    `;
+    container.appendChild(div);
+    productIndex += 1;
+}
+</script>
+</body>
+</html>
